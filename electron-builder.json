@@ -1,0 +1,23 @@
+{
+  "appId": "com.tapestry.journal",
+  "productName": "Tapestry Journal",
+  "directories": {
+    "output": "dist/executables",
+    "buildResources": "electron"
+  },
+  "files": [
+    "electron/main.js",
+    "dist/apps/tapestry-web/browser/**/*",
+    "libs/core-cpp/build/Release/tapestry-core.node",
+    "package.json"
+  ],
+  "win": {
+    "target": "portable",
+    "icon": "electron/icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true
+  },
+  "npmRebuild": false
+}

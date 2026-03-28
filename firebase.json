@@ -1,0 +1,17 @@
+{
+  "emulators": {
+    "auth": {
+      "port": 9390
+    },
+    "firestore": {
+      "port": 8390
+    },
+    "cloudstorage": {
+      "port": 9198
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4040
+    }
+  }
+}

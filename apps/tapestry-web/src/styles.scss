@@ -1,0 +1,62 @@
+/* Global Styles for Journal-Tapestry */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  /* Tapestry Deep Dark Theme Variables */
+  --bg-color-primary: #0f1115; /* Midnight slate */
+  --bg-color-secondary: #1a1c23; /* Glassmorphic base */
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --accent-color: #3b82f6;
+  
+  --font-ui: 'Inter', sans-serif;
+  --font-content: 'Lora', serif;
+  
+  --glass-bg: rgba(26, 28, 35, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  font-family: var(--font-ui);
+  background-color: var(--bg-color-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  /* Smooth color transitions for time-of-day shifting (Aura philosophy) */
+  transition: background-color 0.8s ease-in-out, color 0.5s ease-in-out;
+}
+
+/* Base structural classes */
+.tapestry-canvas {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.tapestry-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.journal-entry {
+  font-family: var(--font-content);
+  line-height: 1.8;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}

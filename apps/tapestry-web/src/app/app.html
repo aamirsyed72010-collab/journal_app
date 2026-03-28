@@ -1,0 +1,93 @@
+<div class="tapestry-layout">
+  <!-- Custom Electron Frameless Window Drag Region -->
+  <div class="tapestry-drag-header" style="-webkit-app-region: drag; grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; width: 100%;">
+    <span style="font-weight: 600; color: var(--text-secondary);">&nbsp;</span>
+    <div class="window-controls" style="-webkit-app-region: no-drag; display: flex; gap: 1rem;">
+      <button (click)="windowControl('minimize')" style="border:none;background:transparent;cursor:pointer;color:var(--text-secondary)">—</button>
+      <button (click)="windowControl('maximize')" style="border:none;background:transparent;cursor:pointer;color:var(--text-secondary)">[ ]</button>
+      <button (click)="windowControl('close')" style="border:none;background:transparent;cursor:pointer;color:#e11d48;font-weight:bold">X</button>
+    </div>
+  </div>
+
+  <!-- Minimalist Sidebar / Timeline Scrubber -->
+  <aside class="tapestry-sidebar tapestry-card">
+    <div class="brand">
+      <h2>Tapestry</h2>
+    </div>
+
+    @if (user()) {
+    <div class="user-greeting">
+      <p>Welcome back,<br><strong>{{ user()?.displayName }}</strong></p>
+      <button class="btn-logout" (click)="logout()">Sign Out</button>
+    </div>
+    } @else {
+    <div class="auth-prompt">
+      <button class="btn-primary" (click)="login()">Sign In with Google</button>
+    </div>
+    }
+    
+    <nav class="time-scrubber">
+      <ul>
+        <li class="active">Today</li>
+        <li>This Week</li>
+        <li>September</li>
+        <li>2025 Archive</li>
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <button class="btn-primary" (click)="addMoment()">+ Add Moment</button>
+    </div>
+  </aside>
+
+  <!-- The River / Interactive Temporal Canvas -->
+  <main class="tapestry-canvas-feed">
+    
+    @if (user()) {
+    <!-- Inline Composer (The "Start" of the river) -->
+    <div class="composer-node tapestry-card">
+      <input type="text" [(ngModel)]="newMomentInput" (keyup.enter)="addMoment()" placeholder="What moment are you capturing?" class="composer-title-input" />
+      <div class="composer-actions">
+        <button title="Add Voice Memo" [innerHTML]="icons.mic"></button>
+        <button title="Add Image/Video" [innerHTML]="icons.camera"></button>
+      </div>
+    </div>
+    } @else {
+    <div class="login-enforcement-card tapestry-card">
+      <p>Sign in to start weaving your memories into the Tapestry.</p>
+    </div>
+    }
+
+    @for (memory of memories(); track memory.id) {
+    <article class="memory-block tapestry-card" [class.past-memory]="memory.isPast">
+      <header class="memory-meta">
+        <span class="date">{{ memory.date }}</span>
+        <span class="mood-tag">{{ memory.mood }}</span>
+      </header>
+      
+      @if (memory.type === 'video') {
+      <div class="media-container inline-video">
+        <div class="placeholder-video"></div>
+      </div>
+      }
+      
+      @if (memory.type === 'audio') {
+      <div class="media-container inline-audio">
+        <div class="waveform-placeholder"></div>
+      </div>
+      }
+      
+      <div class="journal-entry">
+        <p>{{ memory.content }}</p>
+        <small style="color: var(--text-secondary); opacity: 0.5; font-size: 0.8rem; margin-top: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+          <span [innerHTML]="icons.lock"></span> Secured: {{ memory.encryptedContent }}
+        </small>
+      </div>
+    </article>
+    }
+
+  </main>
+</div>
+
+<!-- Angular Router Hook -->
+<router-outlet></router-outlet>
