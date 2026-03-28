@@ -45,4 +45,11 @@ Thumbs.db
 
 .angular
 
+# Tapestry C++ & Electron Build Caches
+.binaries
+.electron_cache
+libs/core-cpp/build
+libs/core-cpp/bin
+dist
+
 __screenshots__/
